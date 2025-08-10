@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Processo Seletivo</title>
+    <style>
+        :root {
+            --primary-blue: #005CA9;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('img/sesii.jpeg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            background-color: #ffffff;
+        }
+
+        .header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95); /* Fundo semi-transparente para melhor legibilidade */
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        textarea {
+            height: 100px;
+        }
+
+        .account-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        button {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .mensagem-sucesso {
+            display: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>INSCRIÇÃO - Processo Seletivo SESI</h1>        
+    </header>
+
+    <div class="container">
+        <form 
+            id="formCadastro"
+            name="processo-seletivo-lingua-portuguesa" 
+            method="POST" 
+            data-netlify="true"
+            netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="processo-seletivo-lingua-portuguesa">
+            <p class="hidden">
+                <label>Não preencha isso se você for humano: <input name="bot-field" /></label>
+            </p>
+            
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cpf">CPF</label>
+                <input type="text" id="cpf" name="cpf" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nascimento">Data de Nascimento</label>
+                <input type="date" id="nascimento" name="nascimento" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sexo">Sexo</label>
+                <select id="sexo" name="sexo" required>
+                    <option value="">Selecione</option>
+                    <option value="masculino">Masculino</option>
+                    <option value="feminino">Feminino</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="nacionalidade">Nacionalidade</label>
+                <input type="text" id="nacionalidade" name="nacionalidade" required>
+            </div>
+
+            <div class="form-group">
+                <label for="endereco">Endereço</label>
+                <input type="text" id="endereco" name="endereco" required>
+            </div>
+
+            <div class="form-group">
+                <label for="mae">Nome da Mãe</label>
+                <input type="text" id="mae" name="mae" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pai">Nome do Pai</label>
+                <input type="text" id="pai" name="pai" required>
+            </div>
+
+            <div class="form-group">
+                <label for="estado-civil">Estado Civil</label>
+                <select id="estado-civil" name="estado-civil" required>
+                    <option value="">Selecione</option>
+                    <option value="solteiro">Solteiro(a)</option>
+                    <option value="casado">Casado(a)</option>
+                    <option value="divorciado">Divorciado(a)</option>
+                    <option value="viuvo">Viúvo(a)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="telefone">Telefone para Contato</label>
+                <input type="tel" id="telefone" name="telefone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="escolaridade">Escolaridade</label>
+                <select id="escolaridade" name="escolaridade" required>
+                    <option value="">Selecione</option>
+                    <option value="medio">Ensino Médio</option>
+                    <option value="superior">Ensino Superior</option>
+                    <option value="pos">Pós-graduação</option>
+                    <option value="mestrado">Mestrado</option>
+                    <option value="doutorado">Doutorado</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="experiencia">Experiência Profissional</label>
+                <textarea id="experiencia" name="experiencia" required></textarea>
+            </div>
+
+            <div class="account-section">
+                <h3>Criar conta para finalizar cadastro</h3>
+                <div class="form-group">
+                    <label for="email-conta">E-mail</label>
+                    <input type="email" id="email-conta" name="email-conta" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" required>
+                </div>
+            </div>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+
+    <div id="mensagemSucesso" class="mensagem-sucesso">
+        Obrigado por se inscrever. Verifique seu e-mail. A confirmação e boleto da inscrição serão encaminhados.
+    </div>
+
+    <script>
+        // Adiciona um listener para o evento submit do formulário
+        document.getElementById('formCadastro').addEventListener('submit', function(e) {
+            // Não previne o comportamento padrão para permitir que o Netlify processe o formulário
+            
+            // Esconde o formulário após um pequeno delay para garantir o envio
+            setTimeout(() => {
+                this.style.display = 'none';
+                document.getElementById('mensagemSucesso').style.display = 'block';
+                document.getElementById('mensagemSucesso').scrollIntoView({ behavior: 'smooth' });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
